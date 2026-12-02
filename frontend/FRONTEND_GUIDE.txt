@@ -1,0 +1,172 @@
+HealthTrack Frontend - Setup & Run Guide
+========================================
+
+📦 INSTALLATION
+--------------
+1. Open PowerShell/Terminal in the frontend directory
+2. Install dependencies:
+   npm install
+
+🚀 RUN THE APPLICATION
+----------------------
+npm run dev
+
+The app will run at: http://localhost:5173
+
+⚠️  IMPORTANT: Make sure the backend is running at http://localhost:8000 before using the frontend!
+
+
+📱 PAGES INCLUDED
+----------------
+1. Landing Page (/)
+   - Beautiful hero section
+   - Feature highlights
+   - CTA sections
+   - Responsive design
+
+2. Register Page (/register)
+   - User registration form
+   - Form validation
+   - Auto-login after registration
+
+3. Login Page (/login)
+   - Login form
+   - Error handling
+   - Redirect to dashboard
+
+4. Dashboard (/dashboard) - Protected Route
+   - User info display
+   - Symptom statistics
+   - Interactive chart (last 30 days trend)
+   - Add new symptom modal
+   - Recent symptoms list
+   - Logout functionality
+
+
+🎨 FEATURES
+-----------
+✅ Modern, clean UI with gradient colors
+✅ Responsive design (mobile-friendly)
+✅ Smooth animations
+✅ Protected routes (login required for dashboard)
+✅ JWT token authentication
+✅ Interactive charts using Recharts
+✅ Real-time data updates
+✅ Error handling
+✅ Loading states
+
+
+🔧 TECH STACK
+-------------
+- React 19
+- React Router DOM (routing)
+- Axios (API calls)
+- Recharts (data visualization)
+- Vite (build tool)
+
+
+🎯 USER FLOW
+------------
+1. Visit landing page
+2. Click "Get Started" or "Register"
+3. Fill registration form
+4. Auto-redirected to dashboard after successful registration
+5. Add symptoms using the "+ Add Symptom" button
+6. View symptom history and analytics
+7. Logout when done
+
+
+📊 DASHBOARD FEATURES
+--------------------
+- Total Logs: Count of all symptoms logged
+- Days Tracked: Number of unique days with symptoms
+- Avg Severity: Average severity across all symptoms
+- Trend Chart: Visual representation of symptom severity over time
+- Recent Symptoms: Reverse chronological list of symptoms
+- Color-coded severity badges (green=mild, yellow=moderate, red=severe)
+
+
+🔐 AUTHENTICATION
+-----------------
+- JWT token stored in localStorage
+- Automatic token inclusion in API requests
+- Protected routes redirect to login if not authenticated
+- Auto-fetch user info on app load
+
+
+💡 CUSTOMIZATION
+----------------
+Colors can be customized in App.css:
+- --primary-color: Main brand color
+- --secondary-color: Secondary actions
+- --success-color: Success states
+- --danger-color: Error states
+
+Gradient can be changed in:
+- .hero (landing page hero section)
+- .cta (call-to-action section)
+- .auth-page (login/register background)
+
+
+🐛 TROUBLESHOOTING
+------------------
+1. If API calls fail:
+   - Check backend is running at http://localhost:8000
+   - Check CORS is properly configured in backend
+   - Check browser console for errors
+
+2. If page is blank:
+   - Check browser console for errors
+   - Try clearing browser cache
+   - Verify all dependencies installed (npm install)
+
+3. If routing doesn't work:
+   - Make sure react-router-dom is installed
+   - Check browser URL matches route paths
+
+
+📝 API ENDPOINTS USED
+---------------------
+POST /api/auth/register - Register new user
+POST /api/auth/login - Login
+GET  /api/auth/me - Get current user
+POST /api/symptoms - Create symptom
+GET  /api/symptoms/my-history - Get user's symptoms
+GET  /api/analytics/my-analytics - Get user's analytics
+
+
+🎨 COLOR SCHEME
+---------------
+Primary: #4f46e5 (Indigo)
+Success: #10b981 (Green)
+Warning: #f59e0b (Amber)
+Danger: #ef4444 (Red)
+Background: #f9fafb (Light Gray)
+Text: #111827 (Dark)
+
+
+✨ ANIMATIONS
+-------------
+- Fade in up: Page load animations
+- Fade in right: Hero image animation
+- Hover effects: Buttons and cards
+- Smooth transitions: All interactive elements
+
+
+🔄 NEXT STEPS
+-------------
+1. Customize colors and branding
+2. Add more features (edit/delete symptoms)
+3. Add date filtering
+4. Add export data functionality
+5. Add profile page
+6. Add password change
+7. Add email notifications
+
+
+📧 SUPPORT
+----------
+For issues or questions, refer to:
+- Backend API docs: http://localhost:8000/docs
+- React docs: https://react.dev
+- React Router docs: https://reactrouter.com
