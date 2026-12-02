@@ -1,0 +1,59 @@
+# Environment files and secrets (keep safe templates)
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+!**/.env.example
+
+# Python environments, bytecode, and packaging
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+
+# Frontend dependencies and generated output
+node_modules/
+dist/
+build/
+dist-ssr/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Tests, coverage, logs, caches, and temporary files
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+coverage/
+*.log
+logs/
+.cache/
+*.tmp
+*.temp
+
+# Local database files
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
