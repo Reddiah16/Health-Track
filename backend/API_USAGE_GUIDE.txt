@@ -1,0 +1,175 @@
+HealthTrack API - User Authentication Guide
+===========================================
+
+🔐 AUTHENTICATION FLOW
+----------------------
+
+1. REGISTER NEW USER
+   POST /api/auth/register
+   Body: {
+     "email": "john@example.com",
+     "username": "john_doe",
+     "full_name": "John Doe",
+     "password": "mypassword123"
+   }
+   Response: User object with auto-generated patient_id
+
+2. LOGIN
+   POST /api/auth/login
+   Body (form-data):
+     username: john_doe
+     password: mypassword123
+   Response: {
+     "access_token": "eyJ0eXAiOiJKV1...",
+     "token_type": "bearer"
+   }
+
+3. USE TOKEN IN REQUESTS
+   Add header to all protected endpoints:
+   Authorization: Bearer <your_access_token>
+
+
+📋 API ENDPOINTS
+----------------
+
+AUTHENTICATION (No token required)
+----------------------------------
+✅ POST /api/auth/register - Register new user
+✅ POST /api/auth/login - Login and get token
+
+USER INFO (Token required)
+--------------------------
+✅ GET /api/auth/me - Get current user info
+
+SYMPTOMS (Token required)
+-------------------------
+✅ POST /api/symptoms - Create symptom (uses your patient_id)
+   Body: {
+     "symptom_description": "Headache",
+     "severity": 7
+   }
+
+✅ GET /api/symptoms/my-history - Get YOUR symptom history
+
+ANALYTICS (Token required)
+--------------------------
+✅ GET /api/analytics/my-analytics - Get YOUR analytics (last 30 days)
+
+PROTECTED BY-ID ENDPOINTS (Token required - own patient_id only)
+----------------------------------------------------------------
+✅ GET /api/symptoms/{patient_id} - Get symptom history (returns 403 for other patients)
+✅ GET /api/analytics/{patient_id} - Get analytics (returns 403 for other patients)
+
+
+🔑 HOW TO USE IN SWAGGER UI (/docs)
+------------------------------------
+1. Go to http://localhost:8000/docs
+2. Click "Authorize" button (top right)
+3. First register a user at /api/auth/register
+4. Then login at /api/auth/login to get token
+5. Copy the access_token from login response
+6. Click "Authorize" button again
+7. Paste token in "Value" field (without "Bearer")
+8. Click "Authorize" and "Close"
+9. Now you can test protected endpoints!
+
+
+📝 EXAMPLE WORKFLOW
+-------------------
+
+Step 1: Register
+curl -X POST http://localhost:8000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "patient1@example.com",
+    "username": "patient1",
+    "full_name": "John Patient",
+    "password": "secure123"
+  }'
+
+Response:
+{
+  "id": "uuid-here",
+  "email": "patient1@example.com",
+  "username": "patient1",
+  "full_name": "John Patient",
+  "patient_id": "PAT12345ABC",  ← Auto-generated
+  "is_active": true,
+  "created_at": "2024-12-01T10:00:00Z"
+}
+
+Step 2: Login
+curl -X POST http://localhost:8000/api/auth/login \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "username=patient1&password=secure123"
+
+Response:
+{
+  "access_token": "eyJ0eXAiOiJKV1QiLCJhbGc...",
+  "token_type": "bearer"
+}
+
+Step 3: Create Symptom
+curl -X POST http://localhost:8000/api/symptoms \
+  -H "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGc..." \
+  -H "Content-Type: application/json" \
+  -d '{
+    "symptom_description": "Severe headache with dizziness",
+    "severity": 8
+  }'
+
+Step 4: Get Your History
+curl -X GET http://localhost:8000/api/symptoms/my-history \
+  -H "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGc..."
+
+Step 5: Get Your Analytics
+curl -X GET http://localhost:8000/api/analytics/my-analytics \
+  -H "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGc..."
+
+
+🔒 SECURITY NOTES
+-----------------
+✅ Passwords are hashed with bcrypt
+✅ JWT tokens expire after 30 minutes
+✅ Each user gets unique patient_id
+✅ Users can only see their own data
+✅ Token required for all symptom/analytics operations
+
+
+⚙️ CONFIGURATION
+----------------
+Edit .env file:
+- SECRET_KEY: Change to random 32+ character string in production
+- ACCESS_TOKEN_EXPIRE_MINUTES: Token expiry (default: 30)
+- CORS_ORIGINS: Allowed frontend URLs
+
+
+📊 DATABASE TABLES
+------------------
+users table:
+- id (UUID)
+- email (unique)
+- username (unique)
+- full_name
+- hashed_password
+- patient_id (unique, auto-generated)
+- is_active
+- created_at
+
+symptom_logs table:
+- id (UUID)
+- patient_id (links to users.patient_id)
+- symptom_description
+- severity (1-10)
+- timestamp (auto)
+
+
+🎯 TEST THE API
+---------------
+1. Start server: uvicorn app.main:app --reload
+2. Open browser: http://localhost:8000/docs
+3. Register user
+4. Login to get token
+5. Authorize with token
+6. Test symptom creation
+7. View your history and analytics
