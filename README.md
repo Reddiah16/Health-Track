@@ -1,6 +1,7 @@
 # HealthTrack — Patient Symptom Tracker
 
 **Live Demo:** https://health-track-five-smoky.vercel.app
+
 HealthTrack is a full-stack patient symptom-tracking application that turns individual notes into an organized, reviewable timeline. Patients can record symptom descriptions and severity, return to a chronological history, and review daily average-severity trends—making personal records easier to maintain and discuss with a healthcare professional. The application uses a React frontend, a FastAPI REST API, SQLAlchemy, and PostgreSQL/Neon, with JWT authentication protecting patient-specific operations.
 
 [![React](https://img.shields.io/badge/React-UI-149eca)](https://react.dev/)
